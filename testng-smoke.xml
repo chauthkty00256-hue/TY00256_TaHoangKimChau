@@ -1,0 +1,17 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="MiniShop-TestNG-Smoke-Suite" verbose="1">
+    <!--
+        Suite chay rieng nhom smoke (TC_TN_01, TC_TN_03, TC_TN_05, TC_TN_08).
+        Chay truc tiep trong IDE (Run 'testng-smoke.xml') hoac TestNG CLI.
+    -->
+    <test name="Servlet-Smoke-Tests">
+        <groups>
+            <run>
+                <include name="smoke"/>
+            </run>
+        </groups>
+        <packages>
+            <package name="com.demo.testng.*"/>
+        </packages>
+    </test>
+</suite>

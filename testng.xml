@@ -1,7 +1,24 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <suite name="MiniShop-TestNG-Suite" verbose="1">
+    <!--
+        Vi tri file: <project-root>/testng.xml (duoc khai bao trong pom.xml -> profile "testng")
+
+        1. Chay toan bo bo test TestNG (smoke + regression):
+               mvn test -Ptestng
+        2. Chay rieng nhom smoke bang Maven CLI:
+               mvn test -Ptestng -Dgroups=smoke
+        3. Hoac bo comment khoi <groups> ben duoi (hoac chay truc tiep testng-smoke.xml trong IDE / TestNG CLI)
+           de chi chay rieng nhom smoke:
+               java -cp "target/classes;target/test-classes;<testng-deps>" org.testng.TestNG testng-smoke.xml
+    -->
     <test name="Servlet-Tests">
-        <!-- Khi chay group smoke: mvn test -Ptestng -Dgroups=smoke -->
+        <!-- Bo comment khoi nay neu muon mac dinh chi chay group smoke khi chay testng.xml:
+        <groups>
+            <run>
+                <include name="smoke"/>
+            </run>
+        </groups>
+        -->
         <packages>
             <package name="com.demo.testng.*"/>
         </packages>

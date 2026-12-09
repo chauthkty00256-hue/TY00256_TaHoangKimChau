@@ -37,22 +37,24 @@
 
 | Test Case ID | Class / Method đích | Tên Test Case | Kỹ thuật | Tham chiếu BR | Trạng thái |
 | :--- | :--- | :--- | :--- | :--- | :---: |
-| `TC_JU_01` | `AuthService.login` | Đăng nhập thành công với tài khoản active và mật khẩu khớp chính xác | EP | `BR-AUTH-01` | Pending |
-| `TC_JU_02` | `AuthService.login` | Đăng nhập thất bại khi tài khoản bị khóa (`active == false`) | Negative / EP | `BR-AUTH-01` | Pending |
-| `TC_JU_03` | `AuthService.login` | Đăng nhập thất bại khi sai hoa/thường mật khẩu, rỗng/null hoặc user không tồn tại | Negative | `BR-AUTH-01` | Pending |
-| `TC_JU_04` | `AuthService.register` | Đăng ký thành công tại giá trị biên độ dài `username` (4, 20) và `password` (6, 20) | BVA / EP | `BR-AUTH-02` | Pending |
-| `TC_JU_05` | `AuthService.register` | Đăng ký thất bại khi vi phạm biên độ dài, định dạng, trùng lặp hoặc sai `confirmPassword` | BVA / Negative | `BR-AUTH-02` | Pending |
-| `TC_JU_06` | `ProductService.create` | Thêm mới sản phẩm thành công tại các giá trị biên hợp lệ và chuẩn hóa viết hoa `code` | BVA / EP | `BR-PROD-02` | Pending |
-| `TC_JU_07` | `ProductService.create` | Thêm mới sản phẩm thất bại khi vi phạm biên `name`, `price`, `quantity`, trùng mã hoặc rỗng | BVA / Negative | `BR-PROD-02` | Pending |
-| `TC_JU_08` | `ProductService.update` | Cập nhật sản phẩm cho phép giữ nguyên mã của chính mình và từ chối trùng mã SP khác / ID không tồn tại | EP / Negative | `BR-PROD-02` | Pending |
-| `TC_JU_09` | `ProductService.search` | Tìm kiếm theo `code`, `name`, `category` không phân biệt hoa/thường và từ khóa rỗng/không khớp | EP | `BR-PROD-03` | Pending |
-| `TC_JU_10` | `ProductService.delete` | Xóa sản phẩm với ID tồn tại trả `true` và ID không tồn tại trả `false` | EP / Negative | `BR-PROD-03` | Pending |
-| `TC_JU_11` | `DiscountService.calculateFinalPrice` | Tính giá thất bại khi `unitPrice <= 0` hoặc `quantity <= 0` | BVA / Negative | `BR-DISC-01` | Pending |
-| `TC_JU_12` | `DiscountService.calculateFinalPrice` | Tính Bulk Discount tại các biên số lượng `1, 4, 5, 9, 10` khi không áp mã giảm giá | BVA / EP | `BR-DISC-01`, `BR-DISC-02`, `BR-DISC-03` | Pending |
-| `TC_JU_13` | `DiscountService.calculateFinalPrice` | Áp mã `SALE10` khi `afterBulk >= 500.000` (tại biên 500.000, trong ngưỡng và chạm trần 100.000đ) | BVA / EP | `BR-DISC-02`, `BR-DISC-03` | Pending |
-| `TC_JU_14` | `DiscountService.calculateFinalPrice` | Áp mã `VIP50K` tại biên `afterBulk = 500.000` và cận biên dưới `afterBulk = 499.000` | BVA / EP | `BR-DISC-02`, `BR-DISC-03` | Pending |
-| `TC_JU_15` | `DiscountService.calculateFinalPrice` | Áp mã `SALE10` và `VIP50K` khi `subtotal >= 500.000` nhưng `afterBulk < 500.000` | BVA | `BR-DISC-02`, `BR-DISC-03` | Pending |
-| `TC_JU_16` | `DiscountService.calculateFinalPrice` | Áp mã giảm giá không hợp lệ ném `IllegalArgumentException` | Negative | `BR-DISC-03` | Pending |
+| `TC_JU_01` | `AuthService.login` | Đăng nhập thành công với tài khoản active và mật khẩu khớp chính xác | EP | `BR-AUTH-01` | **PASS** |
+| `TC_JU_02` | `AuthService.login` | Đăng nhập thất bại khi tài khoản bị khóa (`active == false`) | Negative / EP | `BR-AUTH-01` | **PASS** |
+| `TC_JU_03` | `AuthService.login` | Đăng nhập thất bại khi sai hoa/thường mật khẩu, rỗng/null hoặc user không tồn tại | Negative | `BR-AUTH-01` | **PASS** |
+| `TC_JU_04` | `AuthService.register` | Đăng ký thành công tại giá trị biên độ dài `username` (4, 20) và `password` (6, 20) | BVA / EP | `BR-AUTH-02` | **PASS** |
+| `TC_JU_05` | `AuthService.register` | Đăng ký thất bại khi vi phạm biên độ dài, định dạng, trùng lặp hoặc sai `confirmPassword` | BVA / Negative | `BR-AUTH-02` | **PASS** |
+| `TC_JU_06` | `ProductService.create` | Thêm mới sản phẩm thành công tại các giá trị biên hợp lệ và chuẩn hóa viết hoa `code` | BVA / EP | `BR-PROD-02` | **PASS** |
+| `TC_JU_07` | `ProductService.create` | Thêm mới sản phẩm thất bại khi vi phạm biên `name`, `price`, `quantity`, trùng mã hoặc rỗng | BVA / Negative | `BR-PROD-02` | **PASS** |
+| `TC_JU_08` | `ProductService.update` | Cập nhật sản phẩm cho phép giữ nguyên mã của chính mình và từ chối trùng mã SP khác / ID không tồn tại | EP / Negative | `BR-PROD-02` | **PASS** |
+| `TC_JU_09` | `ProductService.search` | Tìm kiếm theo `code`, `name`, `category` không phân biệt hoa/thường và từ khóa rỗng/không khớp | EP | `BR-PROD-03` | **PASS** |
+| `TC_JU_10` | `ProductService.delete` | Xóa sản phẩm với ID tồn tại trả `true` và ID không tồn tại trả `false` | EP / Negative | `BR-PROD-03` | **PASS** |
+| `TC_JU_11` | `DiscountService.calculateFinalPrice` | Tính giá thất bại khi `unitPrice <= 0` hoặc `quantity <= 0` | BVA / Negative | `BR-DISC-01` | **PASS** |
+| `TC_JU_12` | `DiscountService.calculateFinalPrice` | Tính Bulk Discount tại các biên số lượng `1, 4, 5, 9, 10` khi không áp mã giảm giá | BVA / EP | `BR-DISC-01`, `BR-DISC-02`, `BR-DISC-03` | **PASS** |
+| `TC_JU_13` | `DiscountService.calculateFinalPrice` | Áp mã `SALE10` khi `afterBulk >= 500.000` (tại biên 500.000, trong ngưỡng và chạm trần 100.000đ) | BVA / EP | `BR-DISC-02`, `BR-DISC-03` | **PASS** |
+| `TC_JU_14` | `DiscountService.calculateFinalPrice` | Áp mã `VIP50K` tại biên `afterBulk = 500.000` và cận biên dưới `afterBulk = 499.000` | BVA / EP | `BR-DISC-02`, `BR-DISC-03` | **PASS** |
+| `TC_JU_15` | `DiscountService.calculateFinalPrice` | Áp mã `SALE10` và `VIP50K` khi `subtotal >= 500.000` nhưng `afterBulk < 500.000` | BVA | `BR-DISC-02`, `BR-DISC-03` | **FAIL (Defect DEV)** |
+| `TC_JU_16` | `DiscountService.calculateFinalPrice` | Áp mã giảm giá không hợp lệ ném `IllegalArgumentException` | Negative | `BR-DISC-03` | **PASS** |
+
+> **Kết quả thực thi thực tế (`mvn test -Pjunit`):** Tổng 65 lượt test (`AuthServiceTest`: 23/23 PASS, `ProductServiceTest`: 23/23 PASS, `DiscountServiceTest`: 17/19 PASS, 2 FAIL tại `TC_JU_15`). Báo cáo Surefire: `target/surefire-reports/`.
 
 ---
 
@@ -69,8 +71,8 @@
   2. Gọi `authService.login("admin", "Admin@123")`.
   3. Kiểm tra đối tượng `User` trả về.
 - **Kết quả mong đợi (Expected Result):** Trả về đối tượng `User` khác `null` có `username = "admin"`, `role = "ADMIN"`, `active = true`.
-- **Kết quả thực tế (Actual Result):** `[Chưa thực thi — sẽ ghi nhận trung thực sau khi chạy test]`
-- **Trạng thái (Status):** `Pending`
+- **Kết quả thực tế (Actual Result):** Trả về đúng đối tượng `User` (`admin`, `ADMIN`, `active = true`), xác minh Mockito `findUserByUsername` cũng đạt yêu cầu (`AuthServiceTest`: PASS).
+- **Trạng thái (Status):** `PASS`
 
 #### TC_JU_02
 - **Test Case ID:** `TC_JU_02`
@@ -83,8 +85,8 @@
   2. Gọi `authService.login("lockeduser", "Lock@123")`.
   3. Kiểm tra ngoại lệ ném ra.
 - **Kết quả mong đợi (Expected Result):** Không cho phép đăng nhập, ném `IllegalStateException` báo tài khoản đã bị khóa.
-- **Kết quả thực tế (Actual Result):** `[Chưa thực thi — sẽ ghi nhận trung thực sau khi chạy test]`
-- **Trạng thái (Status):** `Pending`
+- **Kết quả thực tế (Actual Result):** Ném `IllegalStateException("Tai khoan da bi khoa")` đúng như mong đợi (`AuthServiceTest`: PASS).
+- **Trạng thái (Status):** `PASS`
 
 #### TC_JU_03
 - **Test Case ID:** `TC_JU_03`
@@ -101,8 +103,8 @@
   2. Lần lượt gọi `authService.login(username, password)` với các bộ dữ liệu Case A, B, C, D.
   3. Kiểm tra ngoại lệ ném ra ở từng trường hợp.
 - **Kết quả mong đợi (Expected Result):** Cả 4 trường hợp đều bị từ chối đăng nhập và ném `IllegalArgumentException`.
-- **Kết quả thực tế (Actual Result):** `[Chưa thực thi — sẽ ghi nhận trung thực sau khi chạy test]`
-- **Trạng thái (Status):** `Pending`
+- **Kết quả thực tế (Actual Result):** Tất cả 7 bộ dữ liệu âm (sai hoa/thường, rỗng, khoảng trắng, null, không tồn tại) đều ném `IllegalArgumentException` đúng mong đợi (`AuthServiceTest`: PASS).
+- **Trạng thái (Status):** `PASS`
 
 #### TC_JU_04
 - **Test Case ID:** `TC_JU_04`
@@ -117,8 +119,8 @@
   2. Gọi `authService.register(...)` với bộ dữ liệu biên dưới và bộ dữ liệu biên trên.
   3. Kiểm tra đối tượng `User` trả về và sự tồn tại trong `DataStore`.
 - **Kết quả mong đợi (Expected Result):** Cả 2 tài khoản được tạo thành công, trả về `User` có `id > 0`, `role = "USER"`, `active = true`, và được lưu trong `DataStore`.
-- **Kết quả thực tế (Actual Result):** `[Chưa thực thi — sẽ ghi nhận trung thực sau khi chạy test]`
-- **Trạng thái (Status):** `Pending`
+- **Kết quả thực tế (Actual Result):** Cả 2 bộ dữ liệu biên (4/6 ký tự và 20/20 ký tự) đều tạo thành công `User` với `role = "USER"`, `active = true` và lưu vào `DataStore` (`AuthServiceTest`: PASS).
+- **Trạng thái (Status):** `PASS`
 
 #### TC_JU_05
 - **Test Case ID:** `TC_JU_05`
@@ -142,8 +144,8 @@
   2. Lần lượt gọi `authService.register(...)` với từng bộ dữ liệu không hợp lệ ở trên.
   3. Kiểm tra ngoại lệ ném ra.
 - **Kết quả mong đợi (Expected Result):** Tất cả các trường hợp đều bị từ chối và ném `IllegalArgumentException`, không thêm user vào `DataStore`.
-- **Kết quả thực tế (Actual Result):** `[Chưa thực thi — sẽ ghi nhận trung thực sau khi chạy test]`
-- **Trạng thái (Status):** `Pending`
+- **Kết quả thực tế (Actual Result):** Cả 11 trường hợp vi phạm biên/định dạng/trùng lặp đều ném `IllegalArgumentException` và không làm thay đổi số lượng user trong `DataStore` (`AuthServiceTest`: PASS).
+- **Trạng thái (Status):** `PASS`
 
 #### TC_JU_06
 - **Test Case ID:** `TC_JU_06`
@@ -158,8 +160,8 @@
   2. Gọi `productService.create(...)` cho cả 2 bộ dữ liệu biên dưới và biên trên.
   3. Kiểm tra thuộc tính của `Product` trả về.
 - **Kết quả mong đợi (Expected Result):** Thêm mới thành công cho cả 2 sản phẩm; `code` được tự động chuẩn hóa viết hoa thành `"SP005"` và `"SP006"`; `id > 0`; các giá trị `name`, `price`, `quantity`, `category` khớp đầu vào.
-- **Kết quả thực tế (Actual Result):** `[Chưa thực thi — sẽ ghi nhận trung thực sau khi chạy test]`
-- **Trạng thái (Status):** `Pending`
+- **Kết quả thực tế (Actual Result):** Cả 2 bộ dữ liệu biên hợp lệ đều tạo mới thành công, tự chuẩn hóa viết hoa `"SP005"` và `"SP006"`, các trường khớp chính xác (`ProductServiceTest`: PASS).
+- **Trạng thái (Status):** `PASS`
 
 #### TC_JU_07
 - **Test Case ID:** `TC_JU_07`
@@ -182,8 +184,8 @@
   2. Lần lượt gọi `productService.create(...)` với từng bộ dữ liệu không hợp lệ.
   3. Kiểm tra ngoại lệ ném ra.
 - **Kết quả mong đợi (Expected Result):** Tất cả các trường hợp đều ném `IllegalArgumentException`, danh sách sản phẩm giữ nguyên 4 sản phẩm ban đầu.
-- **Kết quả thực tế (Actual Result):** `[Chưa thực thi — sẽ ghi nhận trung thực sau khi chạy test]`
-- **Trạng thái (Status):** `Pending`
+- **Kết quả thực tế (Actual Result):** Cả 11 bộ dữ liệu không hợp lệ (cùng case Mockito kiểm tra không gọi `addProduct` khi trùng mã) đều ném `IllegalArgumentException` đúng mong đợi (`ProductServiceTest`: PASS).
+- **Trạng thái (Status):** `PASS`
 
 #### TC_JU_08
 - **Test Case ID:** `TC_JU_08`
@@ -201,8 +203,8 @@
 - **Kết quả mong đợi (Expected Result):**
   - Case A: Cập nhật thành công, `id = 1`, `code = "SP001"`, tên/giá/số lượng được cập nhật đúng.
   - Case B và Case C: Đều ném `IllegalArgumentException`.
-- **Kết quả thực tế (Actual Result):** `[Chưa thực thi — sẽ ghi nhận trung thực sau khi chạy test]`
-- **Trạng thái (Status):** `Pending`
+- **Kết quả thực tế (Actual Result):** Case A cập nhật thành công và chuẩn hóa `code = "SP001"`; Case B và Case C đều ném `IllegalArgumentException` (`ProductServiceTest`: PASS).
+- **Trạng thái (Status):** `PASS`
 
 #### TC_JU_09
 - **Test Case ID:** `TC_JU_09`
@@ -225,8 +227,8 @@
   - `"phu kien"` -> 2 kết quả (`SP001`, `SP002`)
   - `""` và `null` -> 4 kết quả (toàn bộ danh sách)
   - `"KHONGTONTAI"` -> danh sách rỗng (0 kết quả)
-- **Kết quả thực tế (Actual Result):** `[Chưa thực thi — sẽ ghi nhận trung thực sau khi chạy test]`
-- **Trạng thái (Status):** `Pending`
+- **Kết quả thực tế (Actual Result):** Tất cả 6 phân vùng từ khóa trả về đúng số lượng và đúng danh sách mã sản phẩm mong đợi (`ProductServiceTest`: PASS).
+- **Trạng thái (Status):** `PASS`
 
 #### TC_JU_10
 - **Test Case ID:** `TC_JU_10`
@@ -239,8 +241,8 @@
   2. Gọi `productService.delete(4)` và kiểm tra kết quả trả về cùng `findById(4)`.
   3. Gọi `productService.delete(999)` và kiểm tra kết quả trả về.
 - **Kết quả mong đợi (Expected Result):** `delete(4)` trả về `true`, `findById(4)` rỗng, tổng số sản phẩm còn 3; `delete(999)` trả về `false`.
-- **Kết quả thực tế (Actual Result):** `[Chưa thực thi — sẽ ghi nhận trung thực sau khi chạy test]`
-- **Trạng thái (Status):** `Pending`
+- **Kết quả thực tế (Actual Result):** `delete(4)` trả `true` và xóa bản ghi (còn 3 sản phẩm), `delete(999)` trả `false`; xác minh Mockito `deleteProductById` cũng đạt yêu cầu (`ProductServiceTest`: PASS).
+- **Trạng thái (Status):** `PASS`
 
 #### TC_JU_11
 - **Test Case ID:** `TC_JU_11`
@@ -257,8 +259,8 @@
   2. Gọi `discountService.calculateFinalPrice(unitPrice, quantity, couponCode)` cho từng bộ dữ liệu.
   3. Kiểm tra ngoại lệ ném ra.
 - **Kết quả mong đợi (Expected Result):** Tất cả 4 trường hợp đều ném `IllegalArgumentException`.
-- **Kết quả thực tế (Actual Result):** `[Chưa thực thi — sẽ ghi nhận trung thực sau khi chạy test]`
-- **Trạng thái (Status):** `Pending`
+- **Kết quả thực tế (Actual Result):** Cả 4 trường hợp biên không hợp lệ đều ném `IllegalArgumentException` đúng mong đợi (`DiscountServiceTest`: PASS).
+- **Trạng thái (Status):** `PASS`
 
 #### TC_JU_12
 - **Test Case ID:** `TC_JU_12`
@@ -281,8 +283,8 @@
   - `quantity = 5` -> `500.000 × 0.95 = 475.000`
   - `quantity = 9` -> `900.000 × 0.95 = 855.000`
   - `quantity = 10` -> `1.000.000 × 0.90 = 900.000`
-- **Kết quả thực tế (Actual Result):** `[Chưa thực thi — sẽ ghi nhận trung thực sau khi chạy test]`
-- **Trạng thái (Status):** `Pending`
+- **Kết quả thực tế (Actual Result):** Cả 5 mốc biên số lượng (`1, 4, 5, 9, 10`) đều trả về chính xác `100.000`, `400.000`, `475.000`, `855.000`, `900.000` (`DiscountServiceTest`: PASS).
+- **Trạng thái (Status):** `PASS`
 
 #### TC_JU_13
 - **Test Case ID:** `TC_JU_13`
@@ -301,8 +303,8 @@
   - `250.000 × 2` + `SALE10`: `500.000 - 50.000 = 450.000`
   - `500.000 × 2` + `SALE10`: `1.000.000 - 100.000 = 900.000`
   - `200.000 × 10` + `SALE10`: `1.800.000 - 100.000 = 1.700.000` (bị chặn trần tối đa `100.000đ`)
-- **Kết quả thực tế (Actual Result):** `[Chưa thực thi — sẽ ghi nhận trung thực sau khi chạy test]`
-- **Trạng thái (Status):** `Pending`
+- **Kết quả thực tế (Actual Result):** Trả về chính xác `450.000`, `900.000` và `1.700.000` (`DiscountServiceTest`: PASS).
+- **Trạng thái (Status):** `PASS`
 
 #### TC_JU_14
 - **Test Case ID:** `TC_JU_14`
@@ -319,8 +321,8 @@
 - **Kết quả mong đợi (Expected Result):**
   - Case `afterBulk = 500.000`: giảm `50.000` -> trả về `450.000`.
   - Case `afterBulk = 499.000`: không giảm thêm -> trả về `499.000`.
-- **Kết quả thực tế (Actual Result):** `[Chưa thực thi — sẽ ghi nhận trung thực sau khi chạy test]`
-- **Trạng thái (Status):** `Pending`
+- **Kết quả thực tế (Actual Result):** Trả về chính xác `450.000` và `499.000` (`DiscountServiceTest`: PASS).
+- **Trạng thái (Status):** `PASS`
 
 #### TC_JU_15
 - **Test Case ID:** `TC_JU_15`
@@ -336,8 +338,11 @@
   3. Gọi `calculateFinalPrice(50_000, 10, "VIP50K")`.
   4. So sánh kết quả với quy tắc `BR-DISC-03`.
 - **Kết quả mong đợi (Expected Result):** Vì `afterBulk` lần lượt là `475.000` và `450.000` (đều `< 500.000`), không được áp thêm giảm giá coupon -> trả về chính xác `475.000` (Case A) và `450.000` (Case B).
-- **Kết quả thực tế (Actual Result):** `[Chưa thực thi — sẽ ghi nhận trung thực sau khi chạy test]`
-- **Trạng thái (Status):** `Pending`
+- **Kết quả thực tế (Actual Result):** **AssertionFailedError trên cả 2 case:**
+  - Case A (`100.000 × 5`, `SALE10`): Expected `<475000.0>` nhưng Actual `<427500.0>` (hệ thống áp sai thêm giảm 10% của `475.000` = `47.500đ`).
+  - Case B (`50.000 × 10`, `VIP50K`): Expected `<450000.0>` nhưng Actual `<400000.0>` (hệ thống áp sai thêm giảm `50.000đ`).
+  - **Ghi chú Defect/Bug của hệ thống (DEV):** Trong `src/main/java/com/demo/service/DiscountService.java` (dòng 36 và dòng 40), mã nguồn DEV đang kiểm tra `if (subtotal >= MIN_ORDER_FOR_COUPON)` thay vì `if (afterBulk >= MIN_ORDER_FOR_COUPON)`, vi phạm đặc tả `BR-DISC-03` trong `BUSINESS_RULES.md`. Giữ nguyên code DEV theo quy định.
+- **Trạng thái (Status):** `FAIL` *(Defect/Bug của hệ thống)*
 
 #### TC_JU_16
 - **Test Case ID:** `TC_JU_16`
@@ -350,8 +355,8 @@
   2. Gọi `calculateFinalPrice(300_000, 2, "GIAM99")`.
   3. Kiểm tra loại ngoại lệ và nội dung thông báo lỗi.
 - **Kết quả mong đợi (Expected Result):** Ném `IllegalArgumentException` có message chứa `"Ma giam gia khong hop le: GIAM99"`.
-- **Kết quả thực tế (Actual Result):** `[Chưa thực thi — sẽ ghi nhận trung thực sau khi chạy test]`
-- **Trạng thái (Status):** `Pending`
+- **Kết quả thực tế (Actual Result):** Cả 3 mã không hợp lệ (`GIAM99`, `FREE100`, `INVALID`) đều ném `IllegalArgumentException` đúng thông điệp yêu cầu (`DiscountServiceTest`: PASS).
+- **Trạng thái (Status):** `PASS`
 
 ---
 
