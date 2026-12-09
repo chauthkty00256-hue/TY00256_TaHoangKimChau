@@ -1,0 +1,7 @@
+0:0:0:0:0:0:0:1 - - [09/Dec/2026:12:39:58 +0700] "GET /mini-shop-servlet HTTP/1.1" 302 -
+0:0:0:0:0:0:0:1 - - [09/Dec/2026:12:40:00 +0700] "GET /mini-shop-servlet/ HTTP/1.1" 302 -
+0:0:0:0:0:0:0:1 - - [09/Dec/2026:12:40:00 +0700] "GET /mini-shop-servlet/login HTTP/1.1" 200 1556
+0:0:0:0:0:0:0:1 - - [09/Dec/2026:12:40:02 +0700] "POST /mini-shop-servlet/login HTTP/1.1" 200 1670
+0:0:0:0:0:0:0:1 - - [09/Dec/2026:12:40:37 +0700] "POST /mini-shop-servlet/login HTTP/1.1" 200 1673
+0:0:0:0:0:0:0:1 - - [09/Dec/2026:12:40:48 +0700] "POST /mini-shop-servlet/login HTTP/1.1" 302 -
+0:0:0:0:0:0:0:1 - - [09/Dec/2026:12:40:48 +0700] "GET /mini-shop-servlet/products HTTP/1.1" 200 8924
